@@ -1,14 +1,14 @@
-\# Flowbit AI Memory Agent
+\# Flowbit AI Memory Agent – Invoice Processing
 
 
 
 \## Overview
 
-This project implements a memory-driven AI agent for invoice processing.
+This project implements a memory-driven AI agent that learns from past human corrections and vendor-specific patterns to improve invoice automation over time.
 
-The system learns from past human corrections and vendor-specific patterns
 
-to improve automation decisions over time.
+
+The system does NOT perform OCR. It assumes invoice fields are already extracted.
 
 
 
@@ -18,63 +18,77 @@ to improve automation decisions over time.
 
 \- Node.js
 
-\- File-based / SQLite memory storage
+\- SQLite (persistent memory)
 
 
 
 \## Memory Types Implemented
 
-1\. Vendor Memory – Learns vendor-specific field mappings (e.g., Leistungsdatum → serviceDate)
+1\. Vendor Memory  
 
-2\. Correction Memory – Learns repeated correction patterns (VAT included, etc.)
+&nbsp;  Learns vendor-specific field mappings (e.g., "Leistungsdatum" → serviceDate).
 
-3\. Resolution Memory – Tracks whether humans approved or rejected past decisions
+
+
+2\. Correction Memory  
+
+&nbsp;  Learns repeated correction patterns (e.g., VAT included handling).
+
+
+
+3\. Resolution Memory  
+
+&nbsp;  Tracks past human approvals/rejections to boost or reduce confidence.
 
 
 
 \## Decision Logic
 
-\- Uses learned memory before final decision
+Based on confidence score:
 
-\- AUTO\_ACCEPT for high confidence
+\- AUTO\_ACCEPT
 
-\- AUTO\_CORRECT for medium confidence
+\- AUTO\_CORRECT
 
-\- ESCALATE for low confidence or duplicates
-
-
-
-\## Learning Demonstration
-
-1\. Invoice #1 is flagged and requires human review
-
-2\. Human correction is applied and stored in memory
-
-3\. Invoice #2 from same vendor is processed automatically
-
-4\. Confidence score increases over time
+\- ESCALATE (human review)
 
 
 
-\## Auditability
-
-Each invoice includes an audit trail showing:
-
-\- recall
-
-\- apply
-
-\- decide
-
-\- learn steps
+Low-confidence memory is never auto-applied.
 
 
 
-\## How to Run
+\## Output Structure
+
+Each invoice produces:
+
+\- Normalized invoice
+
+\- Proposed corrections
+
+\- Confidence score
+
+\- Reasoning
+
+\- Audit trail
+
+
+
+\## Demo
+
+
+
+\### ▶ Demo Video
+
+📹 \*\*Google Drive Link:\*\*  
+
+https://drive.google.com/file/d/1FPWbSO1C6xgdAOkdyAkF2B63fDDlTDg6/view?usp=sharing
+
+
+
+\### ▶ Run the Demo
 
 ```bash
-
-npm install
 
 npx ts-node src/index.ts
 
